@@ -238,6 +238,7 @@
    "dropout_brier": 0.186,
    "accuracy": 0.563
   },
+  "accuracy_without_enrolled": 0.716,
   "test_part": {
    "Courses in the first-year model": {
     "students": 838,
@@ -487,6 +488,7 @@
    "dropout_brier": 0.094,
    "accuracy": 0.76
   },
+  "accuracy_without_enrolled": 0.906,
   "test_part": {
    "Assessed in the second semester": {
     "students": 800,

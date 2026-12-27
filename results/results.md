@@ -11,6 +11,8 @@
 | All | 885 | 0.907 | 0.748 | 0.182 | 0.589 |
 | Courses in the first-year model | 838 | 0.900 | 0.753 | 0.179 | 0.600 |
 
+Without the students who were still enrolled, accuracy is 0.716.
+
 | Outcome | Precision | Recall | F1 | Students |
 | --- | --- | --- | --- | --- |
 | Dropout | 0.58 | 0.50 | 0.54 | 284 |
@@ -77,6 +79,8 @@
 | --- | --- | --- | --- | --- | --- |
 | All | 838 | 0.603 | 0.907 | 0.104 | 0.761 |
 | Assessed in the second semester | 800 | 0.626 | 0.894 | 0.108 | 0.751 |
+
+Without the students who were still enrolled, accuracy is 0.906.
 
 | Outcome | Precision | Recall | F1 | Students |
 | --- | --- | --- | --- | --- |

@@ -5,6 +5,7 @@ import numpy as np
 import pandas as pd
 from sklearn.metrics import accuracy_score, brier_score_loss, log_loss, precision_recall_fscore_support, roc_auc_score
 from sklearn.model_selection import StratifiedKFold, cross_val_predict
+from threadpoolctl import threadpool_limits
 
 from .data import ECONOMY, OUTCOMES, PAYMENTS, PERSONAL, ROOT, SCHOLARSHIP, STAGES, TARGET, covered, load
 from .model import CANDIDATES, CHOSEN, SEED, build, fit, split
@@ -54,7 +55,7 @@ def cross_validate(train, columns, candidate=CHOSEN):
 
 
 def per_class(actual, chances):
-    table = precision_recall_fscore_support(actual, most_likely(chances), labels=OUTCOMES, zero_division=0)
+    table = precision_recall_fscore_support(actual, most_likely(chances), labels=OUTCOMES, average=None, zero_division=0)
     return {outcome: dict(zip(("precision", "recall", "f1", "students"), row)) for outcome, row in
             zip(OUTCOMES, np.array(table).T.tolist())}
 
@@ -100,6 +101,10 @@ def evaluate_stage(stage, train, test):
         "groups": by_group(train, cross_validate(train, columns)),
         "later_cohorts": scores(train[TARGET][later], earlier_model.predict_proba(train[later][columns])),
     }
+    # The 2023 scripts removed the students who were still enrolled, so this figure is comparable with theirs.
+    finished = (test[TARGET] != "Enrolled").to_numpy()
+    more_likely = np.where(chances[:, 0] > chances[:, 2], "Dropout", "Graduate")
+    result["accuracy_without_enrolled"] = accuracy_score(test[TARGET][finished], more_likely[finished])
     if stage == "enrollment":
         part, name = test.index.isin(covered(test, "first_year").index), "Courses in the first-year model"
     else:  # some students had already left by the second semester, which makes the full test easier
@@ -136,6 +141,7 @@ def report(metrics):
         parts += [
             f"## {name}\n", "### Held-out test students\n",
             table(header, [line("All", m["test"]), *(line(k, v) for k, v in m["test_part"].items())]),
+            f"Without the students who were still enrolled, accuracy is {m['accuracy_without_enrolled']:.3f}.\n",
             table(["Outcome", "Precision", "Recall", "F1", "Students"],
                   [[k, *(f"{v[c]:.2f}" for c in ("precision", "recall", "f1")), int(v["students"])]
                    for k, v in m["per_class"].items()]),
@@ -158,7 +164,8 @@ def report(metrics):
 
 def main():
     train, test = split(load())
-    metrics = rounded({stage: evaluate_stage(stage, train, test) for stage in STAGES})
+    with threadpool_limits(1):  # gradient boosting can take minutes when several threads share a busy computer
+        metrics = rounded({stage: evaluate_stage(stage, train, test) for stage in STAGES})
     RESULTS.mkdir(exist_ok=True)
     (RESULTS / "metrics.json").write_text(json.dumps(metrics, indent=1) + "\n")
     text = report(metrics)
