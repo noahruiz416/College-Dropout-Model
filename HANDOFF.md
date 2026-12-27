@@ -24,12 +24,14 @@ The first runnable version is finished on `claude/sharp-maxwell-ig09au` and is w
 
 ## Good to know
 
-- `cleaned_data.csv` has the student's marital status in all four columns about the parents. Use `dataset.csv`.
+- `cleaned_data.csv` has the student's marital status in all four columns about the parents. Because of this, use `dataset.csv`.
 - The category codes in `dataset.csv` are numbered from 1 and differ from the codes on the UCI page. The labels in `dropout_model/data.py` come from the published paper, and the UCI codes match them one to one.
 - The website fits the model on the training students when it is first used, so there is no saved model file to keep up to date.
 - `train` limits itself to one thread. With several threads on a busy computer, gradient boosting took minutes and not seconds.
 - `serve` always uses port 8000 and stops if another program is using it.
 
 ## Log
+
+**2026-12-27, Claude Code, `claude/sharp-maxwell-ig09au`.** Added WRITING_STYLE.md and asked agents to follow it in AGENTS.md, since the owner wants new text to match their own writing. After that we revised the wording of the code comments and AGENTS.md. No figure, command or original text from 2023 changed. `pytest` gave 22 passed.
 
 **2026-12-27, Claude Code, `claude/sharp-maxwell-ig09au`.** Ran the 2023 scripts and wrote down what works and what was wrong in [Models/README.md](Models/README.md). Added the `dropout_model` package, its results, a local website, tests, a model card, agent notes and a test workflow. In a new clone and virtual environment on Python 3.13, `pytest` gave 22 passed and `train` reproduced the files in `results`. The website was checked in Chromium at phone and desktop width, including wrong input. The workflow has not run on GitHub, and no screen reader was used.

@@ -29,7 +29,7 @@ GROUPS = {
     "Not in debt": lambda s: s["Debtor"] == 0,
     "In debt": lambda s: s["Debtor"] == 1,
 }
-# The dataset has no year. These unemployment rates match Portugal's published rates for 2015, 2016 and 2017.
+# the dataset has no year, but these unemployment rates match the published rates for Portugal in 2015, 2016 and 2017
 LATEST_COHORTS = [12.4, 11.1, 8.9]
 
 
@@ -101,7 +101,7 @@ def evaluate_stage(stage, train, test):
         "groups": by_group(train, cross_validate(train, columns)),
         "later_cohorts": scores(train[TARGET][later], earlier_model.predict_proba(train[later][columns])),
     }
-    # The 2023 scripts removed the students who were still enrolled, so this figure is comparable with theirs.
+    # removing the students who were still enrolled, since the 2023 scripts did the same
     finished = (test[TARGET] != "Enrolled").to_numpy()
     more_likely = np.where(chances[:, 0] > chances[:, 2], "Dropout", "Graduate")
     result["accuracy_without_enrolled"] = accuracy_score(test[TARGET][finished], more_likely[finished])

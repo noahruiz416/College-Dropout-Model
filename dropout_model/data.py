@@ -14,7 +14,7 @@ FIRST_YEAR = [f"Curricular units {semester} sem ({measure})"
               for semester in ("1st", "2nd") for measure in ("enrolled", "approved", "grade")]
 STAGES = {"enrollment": ENROLLMENT, "first_year": ENROLLMENT + FIRST_YEAR}
 
-# Columns that are left out of the model. evaluate.py measures what each group would add.
+# leaving these columns out of the model, though evaluate.py measures what each group would add
 PERSONAL = ["Gender", "Age at enrollment", "Marital status", "Nacionality", "International", "Displaced",
             "Educational special needs", "Mother's qualification", "Father's qualification",
             "Mother's occupation", "Father's occupation"]
@@ -25,10 +25,10 @@ ECONOMY = ["Unemployment rate", "Inflation rate", "GDP"]
 CODED = ["Application mode", "Course", "Previous qualification", "Marital status", "Nacionality",
          "Mother's qualification", "Father's qualification", "Mother's occupation", "Father's occupation"]
 
-# 180 of the 215 students in this course have no first-year units recorded, so their zeros are missing data.
+# 180 of the 215 students in this course have no first-year units recorded, so their zeros are missing data
 NO_FIRST_YEAR_RECORD = 2
 
-# The labels come from the appendix of Realinho et al. (2022).
+# using the labels from the appendix of Realinho et al. (2022)
 COURSES = {
     1: "Biofuel Production Technologies", 2: "Animation and Multimedia Design", 3: "Social Service (evening)",
     4: "Agronomy", 5: "Communication Design", 6: "Veterinary Nursing", 7: "Informatics Engineering",

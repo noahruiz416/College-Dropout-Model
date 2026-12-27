@@ -1,20 +1,20 @@
 # College Dropout Model: instructions for coding agents
 
-This project estimates whether a student will graduate, still be enrolled, or drop out, and serves the estimate on a local website. The [README](README.md) describes the commands and folders, and the [model card](MODEL_CARD.md) describes what the model may be used for.
+This project estimates whether a student will graduate, still be enrolled or drop out, and serves the estimate on a local website. The [README](README.md) describes the commands and folders, and the [model card](MODEL_CARD.md) describes what the model may be used for.
 
 ## Commands
 
 ```bash
 pip install -r requirements.txt
 python -m pytest
-python -m dropout_model train   #scores the model and writes results/
-python -m dropout_model serve   #website and API on http://localhost:8000
+python -m dropout_model train   # scores the model and writes results/
+python -m dropout_model serve   # website and API on http://localhost:8000
 ```
 
 ## Rules
 
-- The scripts in `Models`, `EDA` and `Data_And_Processing_Scripts` are the record of the 2023 work. Do not change them. Their problems are listed in the [2023 notes](Models/README.md).
-- An input must be known at the moment the estimate is made. The `enrollment` model must never receive semester results.
+- The scripts in `Models`, `EDA` and `Data_And_Processing_Scripts` are the record of the 2023 work, so do not change them. Their problems are listed in the [2023 notes](Models/README.md).
+- An input must be known at the moment the estimate is made. The `enrollment` model must never receive semester results, since they are not known yet.
 - Personal attributes, debt, tuition payments and scholarships are left out on purpose. The model card gives the reasons and what the choice costs. Changing it is the owner's decision.
 - Choose between models with cross-validation on the training students. Do not use the held-out test students to choose anything.
 - The files in `results` are written by `train`. Run it after changing the model, and update the figures in the README and the model card.
