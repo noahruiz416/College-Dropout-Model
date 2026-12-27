@@ -50,7 +50,7 @@ Without the students who were still enrolled, accuracy is 0.716.
 | + economy | 3539 | 0.928 | 0.709 | 0.192 | 0.582 |
 | + everything | 3539 | 0.813 | 0.815 | 0.152 | 0.640 |
 
-### Trained on the 2008 to 2014 cohorts, tested on 2015 to 2017
+### Trained on the first seven years, tested on the last three (years inferred from unemployment rates)
 
 |  | Students | Log loss | Dropout AUC | Dropout Brier score | Accuracy |
 | --- | --- | --- | --- | --- | --- |
@@ -119,7 +119,7 @@ Without the students who were still enrolled, accuracy is 0.906.
 | + economy | 3371 | 0.584 | 0.907 | 0.102 | 0.772 |
 | + everything | 3371 | 0.543 | 0.925 | 0.090 | 0.790 |
 
-### Trained on the 2008 to 2014 cohorts, tested on 2015 to 2017
+### Trained on the first seven years, tested on the last three (years inferred from unemployment rates)
 
 |  | Students | Log loss | Dropout AUC | Dropout Brier score | Accuracy |
 | --- | --- | --- | --- | --- | --- |

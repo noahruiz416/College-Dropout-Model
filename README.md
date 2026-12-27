@@ -16,7 +16,9 @@ The first version of the model gives three probabilities for each student: gradu
 
 The AUC measures how well the model ranks students who dropped out above those who did not, where 0.5 is chance and 1 is perfect. For comparison, always guessing "graduate" would be right 49.9% of the time at enrollment and 50.5% of the time after the first year.
 
-At enrollment the estimate is weak. It can show which courses and application routes had more dropouts, but it should not be used to act on a single student. After the first year the estimate is good enough to help decide who to offer support. However, some students have already left by then, so it comes too late for them.
+At enrollment the estimate is weak. The 0.748 is also on the high side, since cross-validation on the other students gave 0.710 and the most recent students gave 0.672. It can show which courses and application routes had more dropouts, but it should not be used to act on a single student. After the first year the estimate is good enough to help decide who to offer support, though it misses 26% of the students who dropped out. However, the 0.907 includes students who had most likely left before the estimate is made. In the data, 220 of the 221 students without any assessment in the second semester dropped out, so for them the model reads off something that has already happened. Without these students the AUC is 0.894.
+
+The dataset also counts a move to another course or institution as dropping out, so an estimate is not only about leaving college.
 
 The [model card](MODEL_CARD.md) covers the limits, the sensitive attributes and the errors by group. The [full results](results/results.md) are written by the code.
 
@@ -28,9 +30,9 @@ Python 3.12 or later is needed, and the tests were run on 3.13.
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
-python -m dropout_model serve   # website on http://localhost:8000
-python -m dropout_model train   # repeats the evaluation and rewrites results/
 python -m pytest
+python -m dropout_model train   # repeats the evaluation and rewrites results/
+python -m dropout_model serve   # website on http://localhost:8000, or add --port 8001
 ```
 
 The website only runs on your computer and does not store what you enter. The API is described at http://localhost:8000/docs.

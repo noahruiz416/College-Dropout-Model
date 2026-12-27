@@ -16,7 +16,7 @@ Out of scope:
 
 ## Data
 
-The data covers 4,424 students, of whom 2,209 graduated, 1,421 dropped out and 794 were still enrolled. The 2023 scripts removed the students who were still enrolled. This version keeps them, since nobody knows at the time of the estimate who will be in that group.
+The data covers 4,424 students, of whom 2,209 graduated, 1,421 dropped out and 794 were still enrolled. The 2023 scripts removed the students who were still enrolled. This version keeps them, since nobody knows at the time of the estimate who will be in that group. The [paper](https://doi.org/10.3390/data7110146) counts a move to another course or institution as dropping out, so the estimate is not only about leaving college.
 
 In Animation and Multimedia Design, 180 of the 215 students have no first-year units recorded. Because of this, the first-year model leaves that course out, and the website says so.
 
@@ -28,9 +28,10 @@ In ten of the twelve probability ranges, the average estimate and the share of h
 
 The results also have several weaknesses:
 
+- The held-out AUC of 0.748 at enrollment is probably a little high, since cross-validation on the training students gave 0.710.
 - Students who were still enrolled are hard to predict. The model finds 3% of them at enrollment and 31% after the first year.
-- The enrollment model was weaker on later students. The dataset has no year, but its unemployment rates match the published rates for Portugal from 2008 to 2017. When the model is trained on the first seven years and tested on the last three, the AUC is 0.672 at enrollment and 0.898 after the first year.
-- The data does not say when a student dropped out, and some had already left during the first year. Among held-out students who were still assessed in the second semester, the first-year AUC is 0.894 instead of 0.907.
+- The enrollment model was weaker on later students. The dataset has no year, so we inferred the order from its unemployment rates, which match the published rates for Portugal from 2008 to 2017. (The paper gives the academic years 2008/2009 to 2018/2019.) When the model is trained on the first seven years and tested on the last three, the AUC is 0.672 at enrollment and 0.898 after the first year.
+- The data does not say when a student dropped out, and some had already left during the first year. In particular, 220 of the 221 covered students without any assessment in the second semester dropped out, which the model reads off the empty record. Among the 800 held-out students who were still assessed, the first-year AUC is 0.894 instead of 0.907.
 
 ## Attributes That Were Left Out
 

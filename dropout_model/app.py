@@ -91,6 +91,7 @@ def estimate(student: Student):
         "stage": stage,
         "chances": dict(zip(OUTCOMES, chances.round(3).tolist())),
         "similar_students": similar,
+        "older_false_alarms": metrics()[stage]["groups"]["Aged 24 or older"]["false_alarms"],
         "course": {"students": len(classmates),
                    "shares": {o: round(float((classmates == o).mean()), 3) for o in OUTCOMES}},
     }

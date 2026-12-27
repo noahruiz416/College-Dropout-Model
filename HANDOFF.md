@@ -28,9 +28,11 @@ The first runnable version is finished on `claude/sharp-maxwell-ig09au` and is w
 - The category codes in `dataset.csv` are numbered from 1 and differ from the codes on the UCI page. The labels in `dropout_model/data.py` come from the published paper, and the UCI codes match them one to one.
 - The website fits the model on the training students when it is first used, so there is no saved model file to keep up to date.
 - `train` limits itself to one thread. With several threads on a busy computer, gradient boosting took minutes and not seconds.
-- `serve` always uses port 8000 and stops if another program is using it.
+- `serve` stops if another program is using port 8000. Another port can be given with `--port`.
 
 ## Log
+
+**2026-12-27, Claude Code, `claude/sharp-maxwell-ig09au`.** Reviewed the branch by calculating the scores again with separate code and running four of the five 2023 cleaning and model scripts again, and the figures matched. The README and the model card now say more plainly why 0.907 and 0.748 are favorable, and that the dataset counts a change of course or institution as dropping out. The website no longer shows 0% or 100%, warns about its errors on older students and gives the years stated in the paper. `serve` has a `--port` option. `pytest` gave 23 passed, `train` reproduced every figure, and the website was tried in Chromium. No screen reader was used, and the workflow has not run on GitHub.
 
 **2026-12-27, Claude Code, `claude/sharp-maxwell-ig09au`.** Added WRITING_STYLE.md and asked agents to follow it in AGENTS.md, since the owner wants new text to match their own writing. After that we revised the wording of the code comments and AGENTS.md. No figure, command or original text from 2023 changed. `pytest` gave 22 passed.
 

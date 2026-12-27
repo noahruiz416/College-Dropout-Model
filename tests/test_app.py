@@ -18,11 +18,17 @@ def test_page_and_lists_load():
     assert len(client.get("/api/options").json()["courses"]) == 17
 
 
+def test_editing_does_not_lose_the_button_click():
+    """Hiding the result on "change" moves the button while it is being pressed."""
+    assert 'addEventListener("change"' not in client.get("/").text
+
+
 def test_enrollment_estimate():
     answer = ask().json()
     assert answer["stage"] == "enrollment"
     assert sum(answer["chances"].values()) == pytest.approx(1, abs=0.002)
     assert answer["course"]["students"] > 500
+    assert answer["older_false_alarms"] > 0.5
 
 
 def test_first_year_results_change_the_estimate_in_the_expected_direction():

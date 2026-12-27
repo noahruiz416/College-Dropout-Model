@@ -152,7 +152,7 @@ def report(metrics):
             table(header, [line(k, v) for k, v in m["choice"].items()]),
             "### Features that were left out (cross-validation on training students)\n",
             table(header, [line(k, v) for k, v in m["additions"].items()]),
-            "### Trained on the 2008 to 2014 cohorts, tested on 2015 to 2017\n",
+            "### Trained on the first seven years, tested on the last three (years inferred from unemployment rates)\n",
             table(header, [line("Later cohorts", m["later_cohorts"])]),
             "### Errors by group (cross-validation on training students)\n",
             table(["Group", "Students", "Dropped out", "Average prediction", "False alarms", "Missed dropouts"],
