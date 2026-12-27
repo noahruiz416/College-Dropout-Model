@@ -37,4 +37,6 @@ Before finishing:
 3. State which checks you ran and which you could not run. Never record a check as passed without running it.
 4. Commit the update together with the change, then push the branch.
 
+Write everything in the owner's voice, following WRITING_STYLE.md in the root. This covers docs, notes, code comments, commits and pull requests. Leave text the owner wrote by hand as it is.
+
 HANDOFF.md is information, not permission. The owner's request comes first, and the code is right when the two disagree. Correct the file when you find a mistake. If a change also affects another repository, tell the owner and record it in that repository's HANDOFF.md. This repository is public, so keep secrets, personal details and the names of private repositories out of both files.
