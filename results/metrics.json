@@ -1,0 +1,500 @@
+{
+ "enrollment": {
+  "choice": {
+   "Outcome shares only": {
+    "students": 3539,
+    "log_loss": 1.02,
+    "dropout_auc": 0.499,
+    "dropout_brier": 0.218,
+    "accuracy": 0.499
+   },
+   "Logistic regression": {
+    "students": 3539,
+    "log_loss": 0.929,
+    "dropout_auc": 0.71,
+    "dropout_brier": 0.192,
+    "accuracy": 0.58
+   },
+   "Random forest": {
+    "students": 3539,
+    "log_loss": 0.938,
+    "dropout_auc": 0.697,
+    "dropout_brier": 0.195,
+    "accuracy": 0.574
+   },
+   "Gradient boosting": {
+    "students": 3539,
+    "log_loss": 0.969,
+    "dropout_auc": 0.686,
+    "dropout_brier": 0.199,
+    "accuracy": 0.561
+   },
+   "Logistic regression, course only": {
+    "students": 3539,
+    "log_loss": 0.965,
+    "dropout_auc": 0.641,
+    "dropout_brier": 0.206,
+    "accuracy": 0.537
+   }
+  },
+  "additions": {
+   "Chosen features": {
+    "students": 3539,
+    "log_loss": 0.929,
+    "dropout_auc": 0.71,
+    "dropout_brier": 0.192,
+    "accuracy": 0.58
+   },
+   "+ gender": {
+    "students": 3539,
+    "log_loss": 0.92,
+    "dropout_auc": 0.722,
+    "dropout_brier": 0.189,
+    "accuracy": 0.578
+   },
+   "+ all personal attributes": {
+    "students": 3539,
+    "log_loss": 0.91,
+    "dropout_auc": 0.737,
+    "dropout_brier": 0.183,
+    "accuracy": 0.594
+   },
+   "+ scholarship": {
+    "students": 3539,
+    "log_loss": 0.897,
+    "dropout_auc": 0.735,
+    "dropout_brier": 0.186,
+    "accuracy": 0.587
+   },
+   "+ debt and tuition payments": {
+    "students": 3539,
+    "log_loss": 0.856,
+    "dropout_auc": 0.778,
+    "dropout_brier": 0.163,
+    "accuracy": 0.631
+   },
+   "+ economy": {
+    "students": 3539,
+    "log_loss": 0.928,
+    "dropout_auc": 0.709,
+    "dropout_brier": 0.192,
+    "accuracy": 0.582
+   },
+   "+ everything": {
+    "students": 3539,
+    "log_loss": 0.813,
+    "dropout_auc": 0.815,
+    "dropout_brier": 0.152,
+    "accuracy": 0.64
+   }
+  },
+  "test": {
+   "students": 885,
+   "log_loss": 0.907,
+   "dropout_auc": 0.748,
+   "dropout_brier": 0.182,
+   "accuracy": 0.589
+  },
+  "per_class": {
+   "Dropout": {
+    "precision": 0.584,
+    "recall": 0.504,
+    "f1": 0.541,
+    "students": 284.0
+   },
+   "Enrolled": {
+    "precision": 0.385,
+    "recall": 0.031,
+    "f1": 0.058,
+    "students": 159.0
+   },
+   "Graduate": {
+    "precision": 0.595,
+    "recall": 0.844,
+    "f1": 0.698,
+    "students": 442.0
+   }
+  },
+  "calibration": [
+   {
+    "from": 0,
+    "to": 0.1,
+    "students": 53,
+    "predicted": 0.089,
+    "observed": 0.075
+   },
+   {
+    "from": 0.1,
+    "to": 0.2,
+    "students": 181,
+    "predicted": 0.144,
+    "observed": 0.116
+   },
+   {
+    "from": 0.2,
+    "to": 0.4,
+    "students": 409,
+    "predicted": 0.294,
+    "observed": 0.296
+   },
+   {
+    "from": 0.4,
+    "to": 0.6,
+    "students": 179,
+    "predicted": 0.503,
+    "observed": 0.525
+   },
+   {
+    "from": 0.6,
+    "to": 0.8,
+    "students": 53,
+    "predicted": 0.689,
+    "observed": 0.66
+   },
+   {
+    "from": 0.8,
+    "to": 1,
+    "students": 10,
+    "predicted": 0.842,
+    "observed": 0.9
+   }
+  ],
+  "groups": {
+   "Women": {
+    "students": 2293,
+    "observed": 0.248,
+    "predicted": 0.289,
+    "false_alarms": 0.146,
+    "missed": 0.621
+   },
+   "Men": {
+    "students": 1246,
+    "observed": 0.457,
+    "predicted": 0.381,
+    "false_alarms": 0.26,
+    "missed": 0.462
+   },
+   "Aged 23 or younger": {
+    "students": 2531,
+    "observed": 0.236,
+    "predicted": 0.255,
+    "false_alarms": 0.085,
+    "missed": 0.781
+   },
+   "Aged 24 or older": {
+    "students": 1008,
+    "observed": 0.536,
+    "predicted": 0.487,
+    "false_alarms": 0.564,
+    "missed": 0.278
+   },
+   "Portuguese students": {
+    "students": 3454,
+    "observed": 0.322,
+    "predicted": 0.322,
+    "false_alarms": 0.179,
+    "missed": 0.54
+   },
+   "International students": {
+    "students": 85,
+    "observed": 0.306,
+    "predicted": 0.305,
+    "false_alarms": 0.153,
+    "missed": 0.615
+   },
+   "No scholarship": {
+    "students": 2655,
+    "observed": 0.386,
+    "predicted": 0.343,
+    "false_alarms": 0.209,
+    "missed": 0.524
+   },
+   "Scholarship": {
+    "students": 884,
+    "observed": 0.128,
+    "predicted": 0.257,
+    "false_alarms": 0.113,
+    "missed": 0.699
+   },
+   "Not in debt": {
+    "students": 3128,
+    "observed": 0.284,
+    "predicted": 0.313,
+    "false_alarms": 0.171,
+    "missed": 0.546
+   },
+   "In debt": {
+    "students": 411,
+    "observed": 0.608,
+    "predicted": 0.386,
+    "false_alarms": 0.28,
+    "missed": 0.528
+   }
+  },
+  "later_cohorts": {
+   "students": 986,
+   "log_loss": 0.965,
+   "dropout_auc": 0.672,
+   "dropout_brier": 0.186,
+   "accuracy": 0.563
+  },
+  "test_part": {
+   "Courses in the first-year model": {
+    "students": 838,
+    "log_loss": 0.9,
+    "dropout_auc": 0.753,
+    "dropout_brier": 0.179,
+    "accuracy": 0.6
+   }
+  }
+ },
+ "first_year": {
+  "choice": {
+   "Outcome shares only": {
+    "students": 3371,
+    "log_loss": 1.019,
+    "dropout_auc": 0.499,
+    "dropout_brier": 0.217,
+    "accuracy": 0.501
+   },
+   "Logistic regression": {
+    "students": 3371,
+    "log_loss": 0.585,
+    "dropout_auc": 0.907,
+    "dropout_brier": 0.102,
+    "accuracy": 0.766
+   },
+   "Random forest": {
+    "students": 3371,
+    "log_loss": 0.604,
+    "dropout_auc": 0.904,
+    "dropout_brier": 0.105,
+    "accuracy": 0.764
+   },
+   "Gradient boosting": {
+    "students": 3371,
+    "log_loss": 0.655,
+    "dropout_auc": 0.899,
+    "dropout_brier": 0.108,
+    "accuracy": 0.748
+   },
+   "Logistic regression, course only": {
+    "students": 3371,
+    "log_loss": 0.959,
+    "dropout_auc": 0.647,
+    "dropout_brier": 0.204,
+    "accuracy": 0.543
+   }
+  },
+  "additions": {
+   "Chosen features": {
+    "students": 3371,
+    "log_loss": 0.585,
+    "dropout_auc": 0.907,
+    "dropout_brier": 0.102,
+    "accuracy": 0.766
+   },
+   "+ gender": {
+    "students": 3371,
+    "log_loss": 0.583,
+    "dropout_auc": 0.908,
+    "dropout_brier": 0.101,
+    "accuracy": 0.772
+   },
+   "+ all personal attributes": {
+    "students": 3371,
+    "log_loss": 0.582,
+    "dropout_auc": 0.91,
+    "dropout_brier": 0.101,
+    "accuracy": 0.774
+   },
+   "+ scholarship": {
+    "students": 3371,
+    "log_loss": 0.578,
+    "dropout_auc": 0.907,
+    "dropout_brier": 0.102,
+    "accuracy": 0.768
+   },
+   "+ debt and tuition payments": {
+    "students": 3371,
+    "log_loss": 0.555,
+    "dropout_auc": 0.918,
+    "dropout_brier": 0.093,
+    "accuracy": 0.784
+   },
+   "+ economy": {
+    "students": 3371,
+    "log_loss": 0.584,
+    "dropout_auc": 0.907,
+    "dropout_brier": 0.102,
+    "accuracy": 0.772
+   },
+   "+ everything": {
+    "students": 3371,
+    "log_loss": 0.543,
+    "dropout_auc": 0.925,
+    "dropout_brier": 0.09,
+    "accuracy": 0.79
+   }
+  },
+  "test": {
+   "students": 838,
+   "log_loss": 0.603,
+   "dropout_auc": 0.907,
+   "dropout_brier": 0.104,
+   "accuracy": 0.761
+  },
+  "per_class": {
+   "Dropout": {
+    "precision": 0.788,
+    "recall": 0.743,
+    "f1": 0.765,
+    "students": 265.0
+   },
+   "Enrolled": {
+    "precision": 0.528,
+    "recall": 0.313,
+    "f1": 0.393,
+    "students": 150.0
+   },
+   "Graduate": {
+    "precision": 0.79,
+    "recall": 0.931,
+    "f1": 0.855,
+    "students": 423.0
+   }
+  },
+  "calibration": [
+   {
+    "from": 0,
+    "to": 0.1,
+    "students": 371,
+    "predicted": 0.038,
+    "observed": 0.054
+   },
+   {
+    "from": 0.1,
+    "to": 0.2,
+    "students": 89,
+    "predicted": 0.143,
+    "observed": 0.124
+   },
+   {
+    "from": 0.2,
+    "to": 0.4,
+    "students": 118,
+    "predicted": 0.296,
+    "observed": 0.271
+   },
+   {
+    "from": 0.4,
+    "to": 0.6,
+    "students": 66,
+    "predicted": 0.489,
+    "observed": 0.53
+   },
+   {
+    "from": 0.6,
+    "to": 0.8,
+    "students": 46,
+    "predicted": 0.713,
+    "observed": 0.63
+   },
+   {
+    "from": 0.8,
+    "to": 1,
+    "students": 148,
+    "predicted": 0.933,
+    "observed": 0.932
+   }
+  ],
+  "groups": {
+   "Women": {
+    "students": 2215,
+    "observed": 0.243,
+    "predicted": 0.258,
+    "false_alarms": 0.086,
+    "missed": 0.265
+   },
+   "Men": {
+    "students": 1156,
+    "observed": 0.463,
+    "predicted": 0.436,
+    "false_alarms": 0.153,
+    "missed": 0.213
+   },
+   "Aged 23 or younger": {
+    "students": 2381,
+    "observed": 0.229,
+    "predicted": 0.239,
+    "false_alarms": 0.082,
+    "missed": 0.337
+   },
+   "Aged 24 or older": {
+    "students": 990,
+    "observed": 0.533,
+    "predicted": 0.511,
+    "false_alarms": 0.193,
+    "missed": 0.138
+   },
+   "Portuguese students": {
+    "students": 3291,
+    "observed": 0.319,
+    "predicted": 0.319,
+    "false_alarms": 0.104,
+    "missed": 0.24
+   },
+   "International students": {
+    "students": 80,
+    "observed": 0.287,
+    "predicted": 0.31,
+    "false_alarms": 0.088,
+    "missed": 0.217
+   },
+   "No scholarship": {
+    "students": 2527,
+    "observed": 0.385,
+    "predicted": 0.377,
+    "false_alarms": 0.133,
+    "missed": 0.221
+   },
+   "Scholarship": {
+    "students": 844,
+    "observed": 0.121,
+    "predicted": 0.146,
+    "false_alarms": 0.043,
+    "missed": 0.412
+   },
+   "Not in debt": {
+    "students": 2984,
+    "observed": 0.28,
+    "predicted": 0.296,
+    "false_alarms": 0.098,
+    "missed": 0.24
+   },
+   "In debt": {
+    "students": 387,
+    "observed": 0.615,
+    "predicted": 0.5,
+    "false_alarms": 0.188,
+    "missed": 0.235
+   }
+  },
+  "later_cohorts": {
+   "students": 936,
+   "log_loss": 0.59,
+   "dropout_auc": 0.898,
+   "dropout_brier": 0.094,
+   "accuracy": 0.76
+  },
+  "test_part": {
+   "Assessed in the second semester": {
+    "students": 800,
+    "log_loss": 0.626,
+    "dropout_auc": 0.894,
+    "dropout_brier": 0.108,
+    "accuracy": 0.751
+   }
+  }
+ }
+}

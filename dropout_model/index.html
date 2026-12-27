@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>College Dropout Model</title>
+<style>
+  :root { color-scheme: light dark; --line: #767676; --bar: #3b6ea8; }
+  body { font: 1rem/1.5 system-ui, sans-serif; max-width: 42rem; margin: 0 auto; padding: 1rem; }
+  label, legend { font-weight: 600; }
+  label { display: block; margin-top: .75rem; }
+  select, input, button { font: inherit; padding: .5rem; border: 1px solid var(--line); border-radius: 4px; }
+  select, input[type=number] { width: 100%; box-sizing: border-box; }
+  fieldset { border: 1px solid var(--line); border-radius: 4px; margin: 1rem 0; }
+  .inline { display: flex; gap: .5rem; align-items: baseline; font-weight: 400; }
+  .semesters { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 0 1rem; }
+  [hidden] { display: none; }
+  #error { border-left: 4px solid; padding-left: .75rem; }
+  table { width: 100%; border-collapse: collapse; }
+  caption { text-align: left; font-weight: 600; }
+  th, td { text-align: left; padding: .4rem .5rem .4rem 0; border-bottom: 1px solid var(--line); }
+  .bar { height: .5rem; background: var(--bar); }
+</style>
+</head>
+<body>
+<main>
+  <h1>College Dropout Model</h1>
+  <p>This page estimates how often students with a similar record graduated, were still enrolled, or dropped out by the
+    planned end of their course. It learned from students of one Portuguese polytechnic who enrolled from 2008 to 2017.</p>
+  <p><strong>An estimate describes past students, not what one person will do.</strong> It must not be used to admit,
+    reject, fund or penalize a student. It can be a reason to offer support.</p>
+  <noscript><p>This page needs JavaScript.</p></noscript>
+
+  <form id="form">
+    <fieldset>
+      <legend>What is known about the student?</legend>
+      <label class="inline"><input type="radio" name="stage" value="enrollment" checked> Only the application (at enrollment)</label>
+      <label class="inline"><input type="radio" name="stage" value="first_year"> The first-year results as well</label>
+    </fieldset>
+
+    <label for="course">Course</label>
+    <select id="course" required></select>
+    <label for="application_mode">Application route</label>
+    <select id="application_mode" required></select>
+    <label for="application_order">Preference given to this course (1 is the first choice)</label>
+    <select id="application_order"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select>
+    <label for="previous_qualification">Highest qualification before enrollment</label>
+    <select id="previous_qualification" required></select>
+
+    <div id="semesters" class="semesters" hidden></div>
+    <p id="error" role="alert" hidden></p>
+    <p><button>Estimate</button></p>
+  </form>
+
+  <section id="result" tabindex="-1" aria-labelledby="result-title" hidden>
+    <h2 id="result-title">Estimate</h2>
+    <table>
+      <caption id="caption"></caption>
+      <thead><tr><th scope="col">Outcome</th><th scope="col">This record</th><th scope="col">Everyone in the course</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p id="similar"></p>
+    <p id="reliability"></p>
+  </section>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const percent = share => `${Math.round(share * 100)}%`;
+const firstYear = () => document.querySelector("[name=stage]:checked").value === "first_year";
+const outcomes = { Graduate: "Graduated", Enrolled: "Still enrolled", Dropout: "Dropped out" };
+
+$("semesters").innerHTML = [1, 2].map(n => `
+  <fieldset><legend>Semester ${n}</legend>
+    <label for="enrolled${n}">Units enrolled</label>
+    <input id="enrolled${n}" type="number" min="1" max="26" required>
+    <label for="approved${n}">Units passed</label>
+    <input id="approved${n}" type="number" min="0" max="26" required>
+    <label for="grade${n}">Average grade of passed units (0 to 20)</label>
+    <input id="grade${n}" type="number" min="0" max="20" step="any" required aria-describedby="hint${n}">
+    <small id="hint${n}">Enter 0 if no unit was passed.</small>
+  </fieldset>`).join("");
+
+function showStage() {
+  $("semesters").hidden = !firstYear();
+  for (const input of $("semesters").querySelectorAll("input")) input.disabled = !firstYear();
+}
+
+function fail(message) {
+  $("result").hidden = true;
+  $("error").textContent = message;
+  $("error").hidden = false;
+}
+
+function show(answer) {
+  $("caption").textContent = answer.stage === "first_year"
+    ? "Situation at the planned end of the course, estimated after the first year"
+    : "Situation at the planned end of the course, estimated at enrollment";
+  $("rows").innerHTML = Object.entries(outcomes).map(([key, label]) => `
+    <tr><th scope="row">${label}</th>
+      <td>${percent(answer.chances[key])}<div class="bar" aria-hidden="true" style="width:${answer.chances[key] * 100}%"></div></td>
+      <td>${percent(answer.course.shares[key])}</td></tr>`).join("");
+  const similar = answer.similar_students;
+  $("similar").textContent = similar
+    ? `The model was tested on students it had not seen. It gave ${similar.students} of them a dropout estimate from ` +
+      `${percent(similar.from)} to ${percent(similar.to)}, and ${percent(similar.observed)} of those students dropped out.`
+    : "No test student received an estimate like this one, so treat it with extra care.";
+  $("reliability").textContent = (answer.stage === "enrollment"
+    ? "An application says little about who will finish. This estimate is only somewhat better than the average for the course, and it was less accurate for the most recent students. "
+    : "Some students in the data had already left during the first year, which makes this estimate look better than it is for a student who is still attending. ") +
+    `The course column covers ${answer.course.students} students.`;
+  $("result").hidden = false;
+  $("result").focus();
+}
+
+$("form").addEventListener("input", event => { if (event.target.name === "stage") showStage(); $("result").hidden = true; });
+$("form").addEventListener("submit", async event => {
+  event.preventDefault();
+  $("error").hidden = true;
+  const student = { semesters: firstYear() ? [1, 2].map(n => ({
+    enrolled: +$(`enrolled${n}`).value, approved: +$(`approved${n}`).value, grade: +$(`grade${n}`).value })) : [] };
+  for (const id of ["course", "application_mode", "application_order", "previous_qualification"]) student[id] = +$(id).value;
+  try {
+    const response = await fetch("/api/estimate", {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(student) });
+    const answer = await response.json();
+    if (response.ok) return show(answer);
+    fail(typeof answer.detail === "string" ? answer.detail : answer.detail.map(problem => {
+      const semester = problem.loc[1] === "semesters" ? `Semester ${problem.loc[2] + 1}: ` : "";
+      return semester + problem.msg.replace("Value error, ", "");
+    }).join(" "));
+  } catch { fail("The estimate could not be loaded. Check that the program is still running."); }
+});
+
+fetch("/api/options").then(response => response.json()).then(lists => {
+  for (const [id, list] of [["course", lists.courses], ["application_mode", lists.application_modes],
+    ["previous_qualification", lists.qualifications]])
+    $(id).replaceChildren(new Option("Choose", ""), ...Object.entries(list).map(([code, name]) => new Option(name, code)));
+}).catch(() => fail("The lists could not be loaded. Check that the program is still running."));
+showStage();
+</script>
+</body>
+</html>
