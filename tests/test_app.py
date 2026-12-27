@@ -57,3 +57,12 @@ def test_bad_input_is_explained(changes, message):
     response = ask(**changes)
     assert response.status_code == 422
     assert message in response.text
+
+
+@pytest.mark.parametrize("body", [b'{"course": NaN}', b'{"course": 1e400}', b'{"course": "\\ud800"}',
+                                  b'{"\\ud800": 1}', b"\xff\xfe", b"{bad"])
+def test_unreadable_input_is_refused(body):
+    """The server must not fail on input that a JSON answer cannot repeat."""
+    lenient = TestClient(app, raise_server_exceptions=False)
+    response = lenient.post("/api/estimate", content=body, headers={"content-type": "application/json"})
+    assert response.status_code == 422

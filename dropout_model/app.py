@@ -5,7 +5,8 @@ from pathlib import Path
 from typing import Annotated, Literal
 
 import pandas as pd
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Response
+from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
@@ -17,6 +18,13 @@ PAGE = Path(__file__).with_name("index.html")
 PASS_MARK = 9.5  # Portuguese grades run from 0 to 20
 
 app = FastAPI(title="College Dropout Model")
+
+
+@app.exception_handler(RequestValidationError)
+async def explain_bad_input(request, error):
+    """Leaves out the input, which can hold NaN or characters that a JSON answer cannot repeat."""
+    detail = [{key: item[key] for key in ("type", "loc", "msg")} for item in error.errors()]
+    return Response(json.dumps({"detail": detail}), 422, media_type="application/json")
 
 
 class Semester(BaseModel):
