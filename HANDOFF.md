@@ -1,15 +1,35 @@
 # Handoff
 
-The current state of this repository, for the next person or agent.
+This file holds the current state of this repository for the next person or agent. [AGENTS.md](AGENTS.md) explains when to read and update it.
 
 **Updated:** 2026-12-27
 
 ## State
 
-The 2023 scripts and data are on `main`. A first runnable version is being written on the branch below.
+The first runnable version is finished on `claude/sharp-maxwell-ig09au` and is waiting for the owner to review it. It has one model for enrollment, one for after the first year, a local website, tests and a model card. The `main` branch only has the 2023 scripts and data.
 
 ## In progress
 
 | Task | Branch | Who | Where it stands |
 | --- | --- | --- | --- |
-| Audit of the 2023 scripts, a tested model and a small web app | `claude/sharp-maxwell-ig09au` | Claude Code | Started December 27, 2026. |
+| None | | | |
+
+## Next
+
+1. The owner reviews the branch and decides whether to merge it into `main`.
+2. The owner decides whether the website should be put online, and where. It has only been run locally.
+3. The owner decides whether debt, tuition payments and scholarships should stay out of the model. They raise the dropout AUC at enrollment from 0.710 to 0.778 (debt and tuition) or 0.735 (scholarship), but the dataset does not say when they were recorded.
+4. The owner chooses a license for the code. The dataset has its own license, CC BY 4.0, which requires attribution.
+5. The UCI copy of the dataset also has the admission grade and the grade of the previous qualification, which are both known at enrollment. In a quick test they changed the enrollment AUC from 0.717 to 0.721 in cross-validation with age included, so adding them would help little.
+
+## Good to know
+
+- `cleaned_data.csv` has the student's marital status in all four columns about the parents. Use `dataset.csv`.
+- The category codes in `dataset.csv` are numbered from 1 and differ from the codes on the UCI page. The labels in `dropout_model/data.py` come from the published paper, and the UCI codes match them one to one.
+- The website fits the model on the training students when it is first used, so there is no saved model file to keep up to date.
+- `train` limits itself to one thread. With several threads on a busy computer, gradient boosting took minutes and not seconds.
+- `serve` always uses port 8000 and stops if another program is using it.
+
+## Log
+
+**2026-12-27, Claude Code, `claude/sharp-maxwell-ig09au`.** Ran the 2023 scripts and wrote down what works and what was wrong in [Models/README.md](Models/README.md). Added the `dropout_model` package, its results, a local website, tests, a model card, agent notes and a test workflow. In a new clone and virtual environment on Python 3.13, `pytest` gave 22 passed and `train` reproduced the files in `results`. The website was checked in Chromium at phone and desktop width, including wrong input. The workflow has not run on GitHub, and no screen reader was used.
